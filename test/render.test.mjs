@@ -128,6 +128,7 @@ test('Among Us page: phone deep link, PC file, path to copy, console note', () =
 
 test('privacy covers the Among Us server', () => {
   assert.match(renderLegal('privacy', config), /Among Us server[\s\S]*IP address, in-game name/);
+  assert.match(renderLegal('privacy', config), /game server log[^<]*deleted after at most three days/);
 });
 
 test('imprint covers the Among Us server and its trademark notice', () => {
