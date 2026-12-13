@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UC7dyOOO7NtYVehZOI_R-25g"/>
+ <id>yt:channel:7dyOOO7NtYVehZOI_R-25g</id>
+ <yt:channelId>7dyOOO7NtYVehZOI_R-25g</yt:channelId>
+ <title>Raindancer118</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UC7dyOOO7NtYVehZOI_R-25g"/>
+ <author>
+  <name>Raindancer118</name>
+  <uri>https://www.youtube.com/channel/UC7dyOOO7NtYVehZOI_R-25g</uri>
+ </author>
+ <published>2026-12-05T23:08:07+00:00</published>
+ <entry>
+  <id>yt:video:04RQK3WDUGM</id>
+  <yt:videoId>04RQK3WDUGM</yt:videoId>
+  <yt:channelId>UC7dyOOO7NtYVehZOI_R-25g</yt:channelId>
+  <title>15 zombies left. Just me. #shorts</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/04RQK3WDUGM"/>
+  <author>
+   <name>Raindancer118</name>
+   <uri>https://www.youtube.com/channel/UC7dyOOO7NtYVehZOI_R-25g</uri>
+  </author>
+  <published>2026-12-10T22:24:44+00:00</published>
+  <updated>2026-12-11T01:10:49+00:00</updated>
+  <media:group>
+   <media:title>15 zombies left. Just me. #shorts</media:title>
+   <media:content url="https://www.youtube.com/v/04RQK3WDUGM?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/04RQK3WDUGM/hqdefault.jpg" width="480" height="360"/>
+   <media:description>15 zombies left, everyone else is dead, and iron armor will definitely save me…
+Live on Twitch Tue, Thu &amp; Sat, 7 PM German time: twitch.tv/raindancer118
+#hypixelzombies #minecraft #hypixel</media:description>
+   <media:community>
+    <media:starRating count="9" average="5.00" min="1" max="5"/>
+    <media:statistics views="1232"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:wtXaMb04fuY</id>
+  <yt:videoId>wtXaMb04fuY</yt:videoId>
+  <yt:channelId>UC7dyOOO7NtYVehZOI_R-25g</yt:channelId>
+  <title>POV: your streamer suddenly rolls credits at the end of stream</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/wtXaMb04fuY"/>
+  <author>
+   <name>Raindancer118</name>
+   <uri>https://www.youtube.com/channel/UC7dyOOO7NtYVehZOI_R-25g</uri>
+  </author>
+  <published>2026-12-06T00:05:18+00:00</published>
+  <updated>2026-12-06T00:05:18+00:00</updated>
+  <media:group>
+   <media:title>POV: your streamer suddenly rolls credits at the end of stream</media:title>
+   <media:content url="https://www.youtube.com/v/wtXaMb04fuY?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/wtXaMb04fuY/hqdefault.jpg" width="480" height="360"/>
+   <media:description>My first stream ever ended like a movie. Live on Twitch: twitch.tv/raindancer118</media:description>
+   <media:community>
+    <media:starRating count="2" average="5.00" min="1" max="5"/>
+    <media:statistics views="18"/>
+   </media:community>
+  </media:group>
+ </entry>
+</feed>
