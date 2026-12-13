@@ -77,3 +77,18 @@ END:VEVENT`);
   const occ = occurrences(ev, at('2026-11-01T00:00:00Z'), at('2027-02-01T00:00:00Z'));
   assert.deepEqual(occ.map(o => new Date(o.start).toISOString().slice(0, 10)), ['2026-12-01', '2026-12-15', '2026-12-29']);
 });
+
+test('upcoming: only streams starting within the next 7 days, plus one that is running', async () => {
+  const { upcoming } = await import('../src/sources/schedule.mjs');
+  const { readFileSync } = await import('node:fs');
+  const ics = readFileSync(new URL('./fixtures/twitch-schedule.ics', import.meta.url), 'utf8');
+  const now = Date.parse('2026-12-13T12:00:00Z'); // Sunday; Tue, Thu, Sat follow
+  const list = upcoming(ics, now);
+  assert.deepEqual(list.map(s => new Date(s.start).toISOString()), [
+    '2026-12-15T18:00:00.000Z', '2026-12-17T15:00:00.000Z', '2026-12-19T18:00:00.000Z',
+  ]);
+  const during = upcoming(ics, Date.parse('2026-12-15T19:00:00Z'));
+  assert.equal(new Date(during[0].start).toISOString(), '2026-12-15T18:00:00.000Z');
+  assert.equal(during.length, 4); // running Tue + Thu, Sat, next Tue (starts within 7 days)
+  assert.deepEqual(upcoming('', now), []);
+});

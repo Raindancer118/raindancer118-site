@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { config as defaultConfig } from './config.mjs';
 import { cached } from './cache.mjs';
 import { renderHome, renderLegal, renderNotFound } from './render.mjs';
-import { parseIcs, occurrences, scheduleUrl } from './sources/schedule.mjs';
+import { upcoming, scheduleUrl } from './sources/schedule.mjs';
 import { fetchVideos, parseFeed, thumbUrl } from './sources/youtube.mjs';
 import { createTwitch } from './sources/twitch.mjs';
 import { fetchInvite } from './sources/discord.mjs';
@@ -81,7 +81,7 @@ export async function startServer(cfg = defaultConfig, { fetch: fetchImpl = fetc
     const [ics, live, videos, clips, server, discord] = await Promise.all([src.ics(), src.live(), src.videos(), src.clips(), src.server(), src.discord()]);
     const now = Date.now();
     let schedule = [];
-    try { schedule = occurrences(parseIcs(ics ?? ''), now, now + 14 * 86_400_000); } catch (err) { log(err); }
+    try { schedule = upcoming(ics, now); } catch (err) { log(err); }
     return { now, live, schedule, videos: videos ?? [], clips: clips ?? [], server, discord };
   }
 

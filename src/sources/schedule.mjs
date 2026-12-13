@@ -85,3 +85,9 @@ export function occurrences(events, from, to) {
   }
   return out.sort((a, b) => a.start - b.start);
 }
+
+// what the site lists: a stream that is running now plus everything starting in the next 7 days
+export function upcoming(icsText, now, days = 7) {
+  if (!icsText) return [];
+  return occurrences(parseIcs(icsText), now, now + days * DAY).filter(o => o.start < now + days * DAY);
+}

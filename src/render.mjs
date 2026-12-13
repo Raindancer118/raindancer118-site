@@ -140,7 +140,7 @@ function hero(d, cfg) {
 }
 
 function schedule(d) {
-  const rows = d.schedule.slice(0, 8).map(s => {
+  const rows = d.schedule.map(s => {
     const live = d.live?.live && d.now >= s.start - 30 * 60_000 && d.now < s.end;
     return `
       <li${live ? ' class="is-live"' : ''}>
