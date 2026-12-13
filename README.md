@@ -10,4 +10,4 @@ npm run dev     # offline fixtures on :8080
 npm start       # live data, needs .env (see .env.example)
 ```
 
-Deploy: push to `main` → CI tests, builds, runs a startup test and pushes `ghcr.io/raindancer118/raindancer118.de:latest`; Watchtower on the server picks it up within 5 minutes (`compose.yaml`).
+Deploy: push to `main` → CI tests, builds, runs a startup test and pushes `ghcr.io/raindancer118/raindancer118-site:latest`; Watchtower on the server picks it up within 5 minutes (`compose.yaml`).

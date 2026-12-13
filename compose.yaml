@@ -2,7 +2,7 @@
 # pulls every new :latest that CI pushes to GHCR and touches nothing else.
 services:
   web:
-    image: ghcr.io/raindancer118/raindancer118.de:latest
+    image: ghcr.io/raindancer118/raindancer118-site:latest
     container_name: raindancer118-site
     restart: unless-stopped
     network_mode: bridge   # apps has no free address pools for compose networks
