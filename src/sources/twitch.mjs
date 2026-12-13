@@ -2,6 +2,12 @@
 const CLIP_ID = /^[\w-]{1,100}$/;
 const THUMB_HOST = 'static-cdn.jtvnw.net';
 
+// clips inherit the stream title, often ending in "|| !discord !socials"
+const cleanTitle = t => {
+  const s = String(t ?? '').trim();
+  return s.replace(/(\s*(\|\||[|·•-]))?(\s+![a-z]\w*)+$/i, '').trim() || s;
+};
+
 export function toClip(c) {
   if (!c?.id || !CLIP_ID.test(c.id)) return null;
   let thumb = null;
@@ -9,7 +15,7 @@ export function toClip(c) {
   return {
     id: c.id,
     url: `https://clips.twitch.tv/${c.id}`,
-    title: String(c.title ?? '').trim(),
+    title: cleanTitle(c.title),
     by: c.creator_name ?? '',
     views: Number(c.view_count) || 0,
     seconds: Math.round(Number(c.duration) || 0),
@@ -51,8 +57,12 @@ export function createTwitch({ clientId, clientSecret, broadcasterId, fetch: fet
     },
     // most watched clips of the last 90 days; Helix sorts by views within the window
     async clips(first = 12) {
-      const started = new Date(now() - 90 * 86_400_000).toISOString();
-      const data = await helix('clips', { broadcaster_id: broadcasterId, first, started_at: started });
+      // ended_at is required in practice: without it Helix only searches one week after started_at
+      const t = now();
+      const data = await helix('clips', {
+        broadcaster_id: broadcasterId, first,
+        started_at: new Date(t - 90 * 86_400_000).toISOString(), ended_at: new Date(t).toISOString(),
+      });
       return data.map(toClip).filter(Boolean).sort((a, b) => b.views - a.views);
     },
   };

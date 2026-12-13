@@ -45,6 +45,14 @@ test('twitch clip mapping keeps only what the page shows', () => {
   assert.equal(toClip({ id: 'Ok', url: 'https://clips.twitch.tv/Ok', thumbnail_url: 'https://evil.example/x.jpg' }).thumb, null);
 });
 
+test('clip titles lose trailing chat commands from the stream title', () => {
+  const t = title => toClip({ id: 'X', title }).title;
+  assert.equal(t('GETTING ABSOLUTELY WRECKED IN BEDWARS (w/ viewers) || !clip !discord !socials'), 'GETTING ABSOLUTELY WRECKED IN BEDWARS (w/ viewers)');
+  assert.equal(t('omg HUH'), 'omg HUH');
+  assert.equal(t('type !sr to request'), 'type !sr to request');
+  assert.equal(t('!!!'), '!!!');
+});
+
 test('twitch client: one app token, reused until it expires, live state and clips', async () => {
   const calls = [];
   const fakeFetch = async (url, init = {}) => {
@@ -56,6 +64,9 @@ test('twitch client: one app token, reused until it expires, live state and clip
     if (u.pathname === '/helix/streams') return Response.json({ data: [{ title: 'GTA in Minecraft', game_name: 'Minecraft', started_at: '2026-12-13T18:00:00Z' }] });
     if (u.pathname === '/helix/clips') {
       assert.equal(u.searchParams.get('broadcaster_id'), '926499461');
+      // without ended_at Helix only looks at one week after started_at
+      assert.equal(Date.parse(u.searchParams.get('ended_at')), now);
+      assert.equal(now - Date.parse(u.searchParams.get('started_at')), 90 * 86_400_000);
       return Response.json({ data: [
         { id: 'A', url: 'https://clips.twitch.tv/A', title: 'a', view_count: 1, duration: 10, created_at: '2026-12-01T00:00:00Z', thumbnail_url: '' },
         { id: 'B', url: 'https://clips.twitch.tv/B', title: 'b', view_count: 9, duration: 10, created_at: '2026-12-02T00:00:00Z', thumbnail_url: '' },
