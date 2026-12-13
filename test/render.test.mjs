@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { esc, renderHome, renderLegal, renderNotFound, berlinLabel } from '../src/render.mjs';
+import { esc, renderHome, renderLegal, renderNotFound, renderAmongUs, berlinLabel } from '../src/render.mjs';
 import { config } from '../src/config.mjs';
 
 const NOW = Date.parse('2026-12-13T12:00:00Z'); // Sunday
@@ -89,7 +89,7 @@ test('legal pages and 404 share the frame', () => {
 test('brand icons next to every platform link', () => {
   const html = renderHome(base, { ...config, discord: { invite: 'raincloud' } });
   for (const brand of ['twitch', 'youtube', 'tiktok', 'instagram', 'github', 'discord']) {
-    assert.match(html, new RegExp(`<svg class="i b ${brand}"[^>]*><use href="/assets/icons.svg#${brand}"/></svg>`), brand);
+    assert.match(html, new RegExp(`<svg class="i b ${brand}"[^>]*><use href="/assets/icons.svg\\?v=[0-9a-f]{10}#${brand}"/></svg>`), brand);
   }
   assert.match(html, /class="btn primary"[^>]*>\s*<svg class="i b twitch"/);
 });
@@ -99,4 +99,33 @@ test('only the top 3 clips, the rest behind a link to the Twitch clips page', ()
   const html = renderHome({ ...base, clips }, config);
   assert.equal((html.match(/<li class="clip"|clips\.twitch\.tv\/Clip/g) || []).length, 3);
   assert.match(html, /href="https:\/\/www\.twitch\.tv\/raindancer118\/clips\?filter=clips&amp;range=all"[^>]*>[\s\S]*?All clips on Twitch/);
+});
+
+const DEEP = 'amongus://init?servername=Raindancer118&amp;serverport=443&amp;serverip=https%3A%2F%2Famongus.raindancer118.de&amp;usedtls=false';
+
+test('Among Us card in play with me: deep link and the way to the full guide', () => {
+  const html = renderHome(base, config);
+  const play = html.slice(html.indexOf('id="play"'));
+  assert.match(play, /<h3>Among Us<\/h3>/);
+  assert.ok(play.includes(`href="${DEEP}"`));
+  assert.match(play, /href="\/among-us"/);
+});
+
+test('Among Us page: phone deep link, PC file, path to copy, console note', () => {
+  const html = renderAmongUs(config);
+  assert.match(html, /<title>Among Us server · Raindancer118<\/title>/);
+  assert.ok(html.includes(`href="${DEEP}"`));
+  assert.match(html, /href="https:\/\/amongus\.raindancer118\.de\/regionInfo\.json"/);
+  assert.match(html, /%APPDATA%\\\.\.\\LocalLow\\Innersloth\\Among Us/);
+  assert.match(html, /data-copy="%APPDATA%/);
+  assert.match(html, /Consoles can.t add other servers/);
+  assert.match(html, /data-mobile-first="au-phone"[\s\S]*id="au-pc"[\s\S]*id="au-phone"/);
+  // same look as the home page: hero with the violet panel, full-width sections
+  assert.match(html, /<section class="hero">[\s\S]*class="panel"[\s\S]*<h1 class="name"><span>Among<\/span><span>Us<\/span>/);
+  assert.match(html, /<section class="sec" id="join"[\s\S]*<section class="sec" id="good-to-know"/);
+  assert.doesNotMatch(html, /class="doc/);
+});
+
+test('privacy covers the Among Us server', () => {
+  assert.match(renderLegal('privacy', config), /Among Us server[\s\S]*IP address, in-game name/);
 });

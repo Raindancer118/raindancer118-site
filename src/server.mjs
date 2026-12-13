@@ -5,7 +5,7 @@ import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { config as defaultConfig } from './config.mjs';
 import { cached } from './cache.mjs';
-import { renderHome, renderLegal, renderNotFound } from './render.mjs';
+import { renderHome, renderLegal, renderNotFound, renderAmongUs } from './render.mjs';
 import { upcoming, scheduleUrl } from './sources/schedule.mjs';
 import { fetchVideos, parseFeed, thumbUrl } from './sources/youtube.mjs';
 import { createTwitch } from './sources/twitch.mjs';
@@ -112,6 +112,7 @@ export async function startServer(cfg = defaultConfig, { fetch: fetchImpl = fetc
 
     if (path === '/') return html(res, 200, renderHome(await data(), cfg));
     if (path === '/healthz') return send(res, 200, 'ok', { 'content-type': 'text/plain', 'cache-control': 'no-store' });
+    if (path === '/among-us') return html(res, 200, renderAmongUs(cfg));
     if (path === '/imprint' || path === '/privacy') return html(res, 200, renderLegal(path.slice(1), cfg));
     if (path === '/schedule.ics') {
       const ics = await src.ics();
@@ -120,7 +121,7 @@ export async function startServer(cfg = defaultConfig, { fetch: fetchImpl = fetc
     }
     if (path === '/robots.txt') return send(res, 200, `User-agent: *\nAllow: /\nSitemap: ${cfg.siteUrl}/sitemap.xml\n`, { 'content-type': 'text/plain' });
     if (path === '/sitemap.xml') {
-      const locs = ['/', '/imprint', '/privacy'].map(p => `<url><loc>${cfg.siteUrl}${p}</loc></url>`).join('');
+      const locs = ['/', '/among-us', '/imprint', '/privacy'].map(p => `<url><loc>${cfg.siteUrl}${p}</loc></url>`).join('');
       return send(res, 200, `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${locs}</urlset>`, { 'content-type': 'application/xml' });
     }
 

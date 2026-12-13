@@ -7,7 +7,7 @@ export const esc = v => (v == null ? '' : String(v)).replace(/[&<>"']/g, c => ES
 
 // cache-busting stamps, computed once at startup
 const stamp = file => createHash('sha256').update(readFileSync(new URL(`../public/assets/${file}`, import.meta.url))).digest('hex').slice(0, 10);
-const V = { css: stamp('site.css'), js: stamp('site.js') };
+const V = { css: stamp('site.css'), js: stamp('site.js'), svg: stamp('icons.svg') };
 
 const POSES = ['wave', 'peace', 'hands-on-hips', 'vibe-one', 'think'];
 const dayIndex = now => Math.floor(now / 86_400_000);
@@ -26,8 +26,8 @@ const shortDate = ms => fmt({ day: 'numeric', month: 'short' }).format(ms);
 const iso = ms => new Date(ms).toISOString();
 const compact = n => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
 
-const icon = name => `<svg class="i" aria-hidden="true"><use href="/assets/icons.svg#${name}"/></svg>`;
-const brand = name => `<svg class="i b ${name}" aria-hidden="true"><use href="/assets/icons.svg#${name}"/></svg>`;
+const icon = name => `<svg class="i" aria-hidden="true"><use href="/assets/icons.svg?v=${V.svg}#${name}"/></svg>`;
+const brand = name => `<svg class="i b ${name}" aria-hidden="true"><use href="/assets/icons.svg?v=${V.svg}#${name}"/></svg>`;
 
 function frame({ title, description, path = '/', body, cfg, bodyClass = '' }) {
   const url = cfg.siteUrl + path;
@@ -65,6 +65,7 @@ function frame({ title, description, path = '/', body, cfg, bodyClass = '' }) {
       <a href="/#schedule">Schedule</a>
       <a href="/#clips">Clips</a>
       <a href="/#play">Play with me</a>
+      <a href="/among-us">Among Us</a>
     </nav>
     <button class="theme" type="button" aria-label="Switch to light theme" data-theme-toggle>${icon('sun')}${icon('moon')}</button>
   </div>
@@ -125,6 +126,14 @@ function hero(d, cfg) {
         <a class="btn primary" href="${esc(cfg.links.twitch)}">${brand('twitch')}Follow on Twitch</a>
       </div>`;
   }
+  return heroShell({
+    block, pose,
+    name: ['Rain', 'dancer', '118'], sr: 'English variety streams on Twitch',
+    intro: 'English variety streams on Twitch: Minecraft, Among Us and whatever else chat talks me into.',
+  });
+}
+
+function heroShell({ block, pose, name, sr, intro }) {
   return `
 <section class="hero">
   <div class="hero-in">
@@ -132,11 +141,11 @@ function hero(d, cfg) {
     <div class="finder">${block}
     </div>
     <div class="panel">
-      <h1 class="name"><span>Rain</span><span>dancer</span><span>118</span><span class="sr"> · English variety streams on Twitch</span></h1>
+      <h1 class="name">${name.map(n => `<span>${esc(n)}</span>`).join('')}<span class="sr"> · ${esc(sr)}</span></h1>
       <img class="pose" src="/art/${pose}.webp" width="600" height="720" alt="">
     </div>
-  </div>
-  <p class="intro">English variety streams on Twitch: Minecraft, Among Us and whatever else chat talks me into.</p>
+  </div>${intro ? `
+  <p class="intro">${esc(intro)}</p>` : ''}
 </section>`;
 }
 
@@ -191,6 +200,9 @@ function media(d, cfg) {
 </section>`;
 }
 
+// Among Us reads this link on phones and adds the server to its region list (no TLS flag: the matchmaker runs behind HTTPS).
+const amongUsLink = au => `amongus://init?${new URLSearchParams({ servername: au.name, serverport: '443', serverip: `https://${au.host}`, usedtls: 'false' })}`;
+
 function play(d, cfg) {
   const s = d.server;
   const status = s ? `<span class="dot ${s.online ? 'up' : 'down'}" aria-hidden="true"></span><span class="sr">${s.online ? 'Server is online' : 'Server is offline'}</span>` : '';
@@ -219,6 +231,14 @@ function play(d, cfg) {
         <li><b>Bedrock:</b> Servers, Add Server, address <span class="mono">${esc(cfg.minecraft.host)}</span>, port <span class="mono">${esc(cfg.minecraft.bedrockPort)}</span></li>
       </ol>
       <a class="link" href="${esc(cfg.minecraft.site)}">More about Hyades</a>
+    </div>
+    <div class="card">
+      <h3>Among Us</h3>
+      <p>My own Among Us server with a server-side anticheat: modded clients get kicked before they can ruin a round. Same game, you just pick a different region.</p>
+      <div class="row">
+        <a class="btn" href="${esc(amongUsLink(cfg.amongUs))}">${icon('play')}Add to Among Us</a>
+        <a class="link" href="/among-us">Setup for PC and consoles</a>
+      </div>
     </div>${discord}
   </div>
 </section>`;
@@ -258,7 +278,7 @@ export function renderLegal(kind, cfg) {
 <p>How this website handles data: <a href="/privacy">Privacy Policy</a>.</p>`);
 
   if (kind === 'privacy') return page(cfg, '/privacy', 'Privacy Policy', `
-<p class="lead">Last updated: 13 December 2026. This policy covers the website raindancer118.de and what happens when you write to me. It does not cover Twitch, YouTube, Discord or the Hyades server; they have their own policies.</p>
+<p class="lead">Last updated: 13 December 2026. This policy covers the website raindancer118.de, my Among Us server and what happens when you write to me. It does not cover Twitch, YouTube, Discord or the Hyades server; they have their own policies.</p>
 <h2>1. Who is responsible</h2>
 <p>The controller under the General Data Protection Regulation (GDPR) is ${esc(o.name)}, ${esc(o.street)}, ${esc(o.city)}, ${esc(o.country)}, ${mail}. No data protection officer has been appointed because the legal requirements (Art. 37 GDPR, § 38 BDSG) are not met.</p>
 <h2>2. In short</h2>
@@ -278,12 +298,72 @@ export function renderLegal(kind, cfg) {
 <p>Stream times and the countdown are shown in your own time zone, which your browser works out by itself. “Copy address” only puts the server address into your clipboard. If you switch between the light and dark theme, your choice is stored in your browser’s local storage so the page looks the same next time; this is strictly necessary for the function you asked for (§ 25(2) no. 2 TDDDG), and you can delete it in your browser at any time. None of this is sent to me.</p>
 <h2>6. Calendar subscription</h2>
 <p>If you subscribe to the schedule, your calendar app fetches <code>/schedule.ics</code> from this server every now and then. These requests are logged like page views (section 3) and nothing else is stored.</p>
-<h2>7. Writing to me</h2>
+<h2 id="among-us">7. Among Us server</h2>
+<p>If you play on my Among Us server (${esc(cfg.amongUs.host)}), it runs on the same Hetzner server as this website. To run the match and the anticheat it processes your IP address, in-game name, platform and game version and what you do in the game. Your game asks the server for lobbies over an encrypted connection; these requests are logged like page views (section 3). The game server itself writes a running log with connections, lobbies and anticheat kicks or bans. That log is limited in size and the oldest entries are overwritten automatically. Legal basis: Art. 6(1)(b) GDPR for running the game you joined and Art. 6(1)(f) GDPR for the anticheat; my legitimate interest is fair rounds without cheaters. The server file and the “Add server” button only add the server to your game; nothing is sent to me by that.</p>
+<h2>8. Writing to me</h2>
 <p>If you send an email to ${mail}, it is forwarded to my mailbox by Cloudflare Email Routing (Cloudflare, Inc., USA, certified under the EU-U.S. Data Privacy Framework, Art. 45 GDPR). I process your address and what you write to answer you. Legal basis: Art. 6(1)(f) GDPR, or Art. 6(1)(b) GDPR if it is about a collaboration or another agreement. I delete emails when the matter is closed, unless tax or commercial law requires me to keep them.</p>
-<h2>8. Your rights</h2>
+<h2>9. Your rights</h2>
 <p>You have the right to access your data (Art. 15 GDPR), to have it corrected (Art. 16) or erased (Art. 17), to restrict its processing (Art. 18), to data portability (Art. 20) and to object to processing based on Art. 6(1)(f) GDPR for reasons arising from your particular situation (Art. 21). Write to ${mail}.</p>
 <p>You can also complain to a data protection supervisory authority, for example the one responsible for me: Unabhängiges Landeszentrum für Datenschutz Schleswig-Holstein, Holstenstraße 98, 24103 Kiel, Germany.</p>`);
   return null;
+}
+
+export function renderAmongUs(cfg) {
+  const au = cfg.amongUs;
+  const path = '%APPDATA%\\..\\LocalLow\\Innersloth\\Among Us';
+  const file = `https://${au.host}/regionInfo.json`;
+  const block = `
+      <p class="kicker">Among Us server</p>
+      <p class="stream-title">Among Us, minus the hackers</p>
+      <p class="when">A server-side anticheat kicks modded clients before they can ruin a round. You keep the normal game and just pick a different region.</p>
+      <div class="actions">
+        <a class="btn primary" href="${esc(amongUsLink(au))}">${icon('play')}Add on phone</a>
+        <a class="btn" href="${esc(file)}" download="regionInfo.json">${icon('download')}Server file for PC</a>
+      </div>`;
+  const facts = [
+    ['Back to the official servers', 'Switch the region in the bottom right of the game. Nothing else changes.'],
+    ['Switch, PlayStation, Xbox', 'Consoles can’t add other servers. Console players can only join lobbies on the official servers.'],
+    ['After a game update', 'For a few days after a big Among Us update you may not be able to join. The server needs an update first, then it works again.'],
+    ['Lobby codes', 'Codes from this server only work here, and codes from the official servers don’t. Everyone in a lobby has to pick the same region.'],
+  ];
+  return frame({
+    cfg, path: '/among-us', title: 'Among Us server · Raindancer118',
+    description: 'Play Among Us on my own server: server-side anticheat, the normal game, just a different region. Setup for phone and PC.',
+    body: heroShell({ block, pose: 'think', name: ['Among', 'Us'], sr: 'my Among Us server' }) + `
+<section class="sec" id="join" aria-labelledby="join-h">
+  <div class="sec-head">
+    <h2 id="join-h">How to join</h2>
+  </div>
+  <div class="ways" data-mobile-first="au-phone">
+    <div class="card" id="au-pc">
+      <h3>PC (Steam, Epic, Microsoft Store)</h3>
+      <ol class="steps">
+        <li><a class="btn" href="${esc(file)}" download="regionInfo.json">${icon('download')}Download server file</a>
+          <span class="hint">Keep the name <code class="mono">regionInfo.json</code>, no “(1)” at the end.</span></li>
+        <li>Press <kbd>Win</kbd> + <kbd>R</kbd>, paste this path and press Enter:
+          <span class="ip"><code class="mono">${esc(path)}</code><button class="btn copy" type="button" data-copy="${esc(path)}">${icon('copy')}<span>Copy path</span></button></span></li>
+        <li>Put the downloaded file into that folder and replace the old one.</li>
+        <li>Start Among Us. The region switcher in the bottom right now shows <b>${esc(au.name)}</b>.</li>
+      </ol>
+    </div>
+    <div class="card" id="au-phone">
+      <h3>Phone or tablet</h3>
+      <p>Install Among Us, then tap the button. The game opens and adds the server to your region list.</p>
+      <a class="btn primary" href="${esc(amongUsLink(au))}">${icon('play')}Add server to Among Us</a>
+      <p class="hint">Nothing happens? Start Among Us once, leave it open in the background and tap again.</p>
+    </div>
+  </div>
+</section>
+<section class="sec" id="good-to-know" aria-labelledby="gtk-h">
+  <div class="sec-head">
+    <h2 id="gtk-h">Good to know</h2>
+  </div>
+  <dl class="facts">${facts.map(([t, d]) => `
+    <div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}
+  </dl>
+  <p class="sub">Not affiliated with Innersloth. What the server does with your data: <a href="/privacy#among-us">Privacy Policy</a></p>
+</section>`,
+  });
 }
 
 export function renderNotFound(cfg) {

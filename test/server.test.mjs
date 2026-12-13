@@ -84,3 +84,10 @@ test('only GET and HEAD', async () => {
   assert.equal((await fetch(base + '/', { method: 'POST' })).status, 405);
   assert.equal((await fetch(base + '/', { method: 'HEAD' })).status, 200);
 });
+
+test('Among Us page is served and in the sitemap', async () => {
+  const res = await fetch(base + '/among-us');
+  assert.equal(res.status, 200);
+  assert.match(await res.text(), /Add server to Among Us/);
+  assert.match(await (await fetch(base + '/sitemap.xml')).text(), /<loc>https:\/\/raindancer118\.de\/among-us<\/loc>/);
+});

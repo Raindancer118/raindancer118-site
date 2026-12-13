@@ -179,6 +179,21 @@ h2 { margin: 0; font: 600 33px/1.1 var(--display); letter-spacing: -.005em; }
 .steps { margin: 0; padding-left: 20px; color: var(--text-2); font-size: 15px; display: grid; gap: 4px; }
 .steps b { color: var(--text-1); font-weight: 600; }
 .link { justify-self: start; font-size: 15px; }
+.card .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+
+/* Among Us page */
+.ways { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--gap); }
+.ways .steps { gap: 14px; font-size: 16px; }
+.ways .steps .btn, .ways .steps .ip { margin: 8px 0 4px; }
+.ways .ip code { height: auto; min-height: 40px; font-size: 14px; overflow-wrap: anywhere; }
+.hint { display: block; margin: 0; color: var(--text-3); font-size: 14px; }
+kbd { padding: 1px 6px; border: var(--hair) solid var(--line-strong); border-radius: 4px; font: 600 13px/1.4 var(--mono); color: var(--text-1); }
+.facts { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: var(--hair) solid var(--line); }
+.facts div { padding: 20px 24px 4px 0; }
+.facts div + div { padding-left: 24px; border-left: var(--hair) solid var(--line); }
+.facts dt { font-weight: 600; color: var(--text-1); }
+.facts dd { margin: 6px 0 0; color: var(--text-2); font-size: 15px; }
+
 
 .empty { display: grid; gap: 10px; padding: 16px 0; border-top: var(--hair) solid var(--line); }
 .empty p { margin: 0; color: var(--text-2); }
@@ -223,6 +238,9 @@ h2 { margin: 0; font: 600 33px/1.1 var(--display); letter-spacing: -.005em; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 960px) {
+  .ways { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts div:nth-child(3) { padding-left: 0; border-left: 0; }
   .actions { grid-auto-flow: row; }
   .vids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shorts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -241,6 +259,8 @@ h2 { margin: 0; font: 600 33px/1.1 var(--display); letter-spacing: -.005em; }
   .stream-title { font-size: 30px; }
 }
 @media (max-width: 560px) {
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .facts div + div { padding-left: 0; border-left: 0; border-top: var(--hair) solid var(--line); }
   h2 { font-size: 24px; }
   .ledger li { grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; }
   .ledger .title { grid-column: 1 / -1; }

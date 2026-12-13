@@ -57,6 +57,12 @@
       for (const a of document.querySelectorAll('a[data-webcal]')) a.href = `webcal://${location.host}${a.getAttribute('href')}`;
     }
 
+    // on phones the phone steps come first (Among Us page)
+    const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    for (const box of document.querySelectorAll('[data-mobile-first]')) {
+      if (mobile) box.prepend(document.getElementById(box.dataset.mobileFirst));
+    }
+
     // copy server address
     for (const b of document.querySelectorAll('[data-copy]')) {
       b.addEventListener('click', async () => {
@@ -64,7 +70,7 @@
         const label = b.querySelector('span'), use = b.querySelector('use');
         const before = [label.textContent, use.getAttribute('href')];
         label.textContent = 'Copied';
-        use.setAttribute('href', '/assets/icons.svg#check');
+        use.setAttribute('href', before[1].replace(/#.*/, '#check'));
         clearTimeout(b._t);
         b._t = setTimeout(() => { label.textContent = before[0]; use.setAttribute('href', before[1]); }, 2000);
       });

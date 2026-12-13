@@ -12,6 +12,7 @@ export const config = {
   },
   youtube: { handle: '@raindancer118', channelId: 'UC7dyOOO7NtYVehZOI_R-25g' },
   discord: { invite: env.DISCORD_INVITE || '' },
+  amongUs: { name: 'Raindancer118', host: 'amongus.raindancer118.de' },
   minecraft: { host: 'hyadesmc.net', bedrockPort: 19132, site: 'https://hyadesmc.net' },
   links: {
     twitch: 'https://www.twitch.tv/raindancer118',
