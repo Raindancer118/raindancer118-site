@@ -1,0 +1,35 @@
+# Runs on umaroth VM 102 (apps) under /home/murthag/raindancer118-site. The own Watchtower (scope "raindancer118")
+# pulls every new :latest that CI pushes to GHCR and touches nothing else.
+services:
+  web:
+    image: ghcr.io/raindancer118/raindancer118.de:latest
+    container_name: raindancer118-site
+    restart: unless-stopped
+    network_mode: bridge   # apps has no free address pools for compose networks
+    ports:
+      - "10.20.0.12:8170:8080"
+    env_file: .env
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    mem_limit: 192m
+    labels:
+      - com.centurylinklabs.watchtower.enable=true
+      - com.centurylinklabs.watchtower.scope=raindancer118
+
+  watchtower:
+    image: containrrr/watchtower
+    container_name: raindancer118-watchtower
+    restart: unless-stopped
+    network_mode: bridge
+    environment:
+      - DOCKER_API_VERSION=1.44
+      - WATCHTOWER_LABEL_ENABLE=true
+      - WATCHTOWER_SCOPE=raindancer118
+      - WATCHTOWER_POLL_INTERVAL=300
+      - WATCHTOWER_CLEANUP=true
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    labels:
+      - com.centurylinklabs.watchtower.scope=raindancer118
