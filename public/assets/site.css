@@ -113,7 +113,9 @@ a { color: inherit; }
 .stream-title { margin: 0; max-width: 18ch; font: 600 clamp(30px, 3.6vw, 50px)/1.05 var(--display); letter-spacing: .02em; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
 .when { margin: 16px 0 0; color: var(--text-2); }
 .count { margin: 6px 0 0; min-height: 1.55em; font-size: 22px; color: var(--ink); letter-spacing: .04em; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+/* equal columns: every button takes the width of the widest one */
+.actions { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; margin-top: 28px; }
+.actions .btn { justify-content: center; }
 .panel {
   position: relative; z-index: 1; overflow: hidden; background: var(--violet); color: #fff;
   clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
@@ -221,6 +223,7 @@ h2 { margin: 0; font: 600 33px/1.1 var(--display); letter-spacing: -.005em; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 960px) {
+  .actions { grid-auto-flow: row; }
   .vids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shorts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .play { grid-template-columns: minmax(0, 1fr); }
@@ -246,5 +249,5 @@ h2 { margin: 0; font: 600 33px/1.1 var(--display); letter-spacing: -.005em; }
   .vid.lead { grid-column: auto; grid-row: auto; }
   .vid.lead .t { font-size: 19px; }
   .doc h1 { font-size: 33px; }
-  .actions .btn { flex: 1 1 auto; justify-content: center; }
+  .actions { display: grid; grid-auto-flow: row; }
 }
