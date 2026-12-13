@@ -56,6 +56,11 @@ a { color: inherit; }
 .skip:focus { top: 12px; }
 :focus-visible { outline: 2px solid var(--text-1); outline-offset: 2px; border-radius: 4px; }
 .i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; stroke-linejoin: round; }
+/* brand marks keep their own colour; on the violet button they stay white */
+.i.b { stroke: none; }
+.b.twitch { color: #9146ff; } .b.youtube { color: #ff0000; } .b.instagram { color: #ff0069; }
+.b.discord { color: #5865f2; } .b.tiktok, .b.github { color: var(--text-1); }
+.btn.primary .b { color: currentColor; }
 
 /* ---------- bar ---------- */
 .bar { position: sticky; top: 0; z-index: 5; background: var(--canvas); border-bottom: var(--hair) solid var(--line); }
@@ -129,7 +134,7 @@ h2 { margin: 0; font: 600 33px/1.1 var(--display); letter-spacing: -.005em; }
 .tz, .sub { margin: 0; color: var(--text-3); font-size: 14px; }
 .sub { margin-top: 16px; }
 .sub a, .more, .link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; color: var(--text-1); }
-.more { font-size: 15px; text-decoration: none; color: var(--text-2); }
+.more { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; text-decoration: none; color: var(--text-2); }
 .more:hover { color: var(--text-1); }
 .more .i { width: 16px; height: 16px; }
 
@@ -155,6 +160,8 @@ h2 { margin: 0; font: 600 33px/1.1 var(--display); letter-spacing: -.005em; }
 .vid .d, .clips .d { font-size: 13px; color: var(--text-3); }
 .vid:hover .t, .clips a:hover .t { text-decoration: underline; text-underline-offset: 3px; }
 .h3 { margin-bottom: 16px; }
+.sub-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.sub-head .h3 { margin-bottom: 0; }
 .clips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px var(--gap); }
 .clips a { display: grid; gap: 8px; text-decoration: none; }
 .len { position: absolute; right: 8px; bottom: 8px; padding: 2px 6px; border-radius: 4px; background: var(--chip); color: #fff; font-size: 12px; }
@@ -180,7 +187,7 @@ h2 { margin: 0; font: 600 33px/1.1 var(--display); letter-spacing: -.005em; }
 .foot { margin-top: 96px; border-top: var(--hair) solid var(--line); }
 .foot-in { max-width: var(--max); margin: 0 auto; padding: 32px var(--pad) 40px; display: grid; gap: 16px; }
 .socials { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-.socials a { font-weight: 600; text-decoration: none; }
+.socials a { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; }
 .socials a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .collab { margin: 0; color: var(--text-2); font-size: 15px; }
 .collab a { font-weight: 600; text-underline-offset: 3px; text-decoration-thickness: 1px; }
@@ -215,7 +222,6 @@ h2 { margin: 0; font: 600 33px/1.1 var(--display); letter-spacing: -.005em; }
 /* ---------- small screens ---------- */
 @media (max-width: 960px) {
   .vids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .clips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shorts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .play { grid-template-columns: minmax(0, 1fr); }
 }

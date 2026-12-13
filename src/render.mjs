@@ -27,6 +27,7 @@ const iso = ms => new Date(ms).toISOString();
 const compact = n => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
 
 const icon = name => `<svg class="i" aria-hidden="true"><use href="/assets/icons.svg#${name}"/></svg>`;
+const brand = name => `<svg class="i b ${name}" aria-hidden="true"><use href="/assets/icons.svg#${name}"/></svg>`;
 
 function frame({ title, description, path = '/', body, cfg, bodyClass = '' }) {
   const url = cfg.siteUrl + path;
@@ -74,11 +75,11 @@ ${body}
 <footer class="foot">
   <div class="foot-in">
     <nav class="socials" aria-label="Elsewhere">
-      <a href="${esc(cfg.links.twitch)}">Twitch</a>
-      <a href="${esc(cfg.links.youtube)}">YouTube</a>
-      <a href="${esc(cfg.links.tiktok)}">TikTok</a>
-      <a href="${esc(cfg.links.instagram)}">Instagram</a>
-      <a href="${esc(cfg.links.github)}">GitHub</a>
+      <a href="${esc(cfg.links.twitch)}">${brand('twitch')}Twitch</a>
+      <a href="${esc(cfg.links.youtube)}">${brand('youtube')}YouTube</a>
+      <a href="${esc(cfg.links.tiktok)}">${brand('tiktok')}TikTok</a>
+      <a href="${esc(cfg.links.instagram)}">${brand('instagram')}Instagram</a>
+      <a href="${esc(cfg.links.github)}">${brand('github')}GitHub</a>
     </nav>
     <p class="collab">Collabs, events or something else: <a href="mailto:${esc(cfg.contact)}">${esc(cfg.contact)}</a></p>
     <div class="legal">
@@ -103,7 +104,7 @@ function hero(d, cfg) {
       <p class="stream-title">${esc(d.live.title)}</p>
       <p class="when">${esc(d.live.game)}</p>
       <div class="actions">
-        <a class="btn primary" href="${esc(cfg.links.twitch)}">${icon('play')}Watch on Twitch</a>
+        <a class="btn primary" href="${esc(cfg.links.twitch)}">${brand('twitch')}Watch on Twitch</a>
       </div>`;
   } else if (next) {
     block = `
@@ -112,7 +113,7 @@ function hero(d, cfg) {
       <p class="when"><time datetime="${iso(next.start)}" data-local="long">${esc(berlinLabel(next.start))}</time></p>
       <p class="count mono" data-countdown="${iso(next.start)}" aria-live="off"></p>
       <div class="actions">
-        <a class="btn primary" href="${esc(cfg.links.twitch)}">Follow on Twitch</a>
+        <a class="btn primary" href="${esc(cfg.links.twitch)}">${brand('twitch')}Follow on Twitch</a>
         <a class="btn" href="/schedule.ics" data-webcal>${icon('calendar')}Add to calendar</a>
       </div>`;
   } else {
@@ -121,7 +122,7 @@ function hero(d, cfg) {
       <p class="stream-title">No stream on the schedule right now</p>
       <p class="when">Follow on Twitch and you get a ping when I go live.</p>
       <div class="actions">
-        <a class="btn primary" href="${esc(cfg.links.twitch)}">Follow on Twitch</a>
+        <a class="btn primary" href="${esc(cfg.links.twitch)}">${brand('twitch')}Follow on Twitch</a>
       </div>`;
   }
   return `
@@ -168,7 +169,7 @@ function media(d, cfg) {
       </a>`;
   const longs = d.videos.filter(v => !v.short).slice(0, 3).map((v, i) => card(v, i === 0 ? 'lead' : '')).join('');
   const shorts = d.videos.filter(v => v.short).slice(0, 6).map(v => card(v, 'short')).join('');
-  const clips = d.clips.slice(0, 6).map(c => `
+  const clips = d.clips.slice(0, 3).map(c => `
       <li><a href="${esc(c.url)}">
         <span class="thumb"><img src="/img/clip/${esc(c.id)}.jpg" alt="" loading="lazy" width="480" height="272"><span class="len mono">${Math.floor(c.seconds / 60)}:${String(c.seconds % 60).padStart(2, '0')}</span></span>
         <span class="t">${esc(c.title)}</span>
@@ -178,11 +179,14 @@ function media(d, cfg) {
 <section class="sec" id="clips" aria-labelledby="clips-h">
   <div class="sec-head">
     <h2 id="clips-h">Clips and videos</h2>
-    <a class="more" href="${esc(cfg.links.youtube)}">All videos on YouTube ${icon('arrow')}</a>
+    <a class="more" href="${esc(cfg.links.youtube)}">${brand('youtube')}All videos on YouTube</a>
   </div>
   ${longs ? `<div class="vids">${longs}</div>` : ''}
   ${shorts ? `<h3 class="h3">Shorts</h3><div class="shorts">${shorts}</div>` : ''}
-  <h3 class="h3">Best clips from chat</h3>
+  <div class="sub-head">
+    <h3 class="h3">Best clips from chat</h3>
+    <a class="more" href="${esc(cfg.links.twitch)}/clips?filter=clips&amp;range=all">${brand('twitch')}All clips on Twitch</a>
+  </div>
   ${clips ? `<ol class="clips">${clips}</ol>` : `<div class="empty"><p>No clips yet. If something good happens on stream, hit clip and it lands here.</p><span class="ghost-row"></span></div>`}
 </section>`;
 }
@@ -195,7 +199,7 @@ function play(d, cfg) {
       <h3>${esc(d.discord?.name ?? 'Discord')}</h3>
       <p>Where everyone hangs out between streams: going-live pings, clips, events and the occasional poll about what we play next.</p>
       ${d.discord?.members ? `<p class="fig"><span class="mono">${esc(d.discord.members)}</span> members</p>` : ''}
-      <a class="btn" href="https://discord.gg/${esc(cfg.discord.invite)}">Join the Discord</a>
+      <a class="btn" href="https://discord.gg/${esc(cfg.discord.invite)}">${brand('discord')}Join the Discord</a>
     </div>` : '';
   return `
 <section class="sec" id="play" aria-labelledby="play-h">
@@ -248,7 +252,7 @@ export function renderLegal(kind, cfg) {
 <h2>Minecraft</h2>
 <p>This website and the Hyades server are not official Minecraft products and are not approved by or associated with Mojang or Microsoft. “Minecraft” is a trademark of Mojang Synergies AB. Twitch, YouTube, TikTok, Instagram, Discord and GitHub are trademarks of their respective owners.</p>
 <h2>Credits and licences</h2>
-<p>Typefaces Barlow (© The Barlow Project Authors), Plus Jakarta Sans (© The Plus Jakarta Sans Project Authors) and JetBrains Mono (© The JetBrains Mono Project Authors), all under the SIL Open Font License 1.1. The character renders were made for this channel with my own skin. Video and clip thumbnails belong to their creators.</p>
+<p>Typefaces Barlow (© The Barlow Project Authors), Plus Jakarta Sans (© The Plus Jakarta Sans Project Authors) and JetBrains Mono (© The JetBrains Mono Project Authors), all under the SIL Open Font License 1.1. The character renders were made for this channel with my own skin. Video and clip thumbnails belong to their creators. Platform logos from Simple Icons (CC0 1.0); the marks belong to their owners.</p>
 <h2>Liability for content and links</h2>
 <p>As a service provider I am responsible for my own content under general law. I am not obliged to monitor third-party information that is transmitted or stored. Obligations to remove or block information under general law remain unaffected; liability is only possible from the moment I become aware of a specific infringement, and I will then remove such content immediately. The operators of linked external sites, such as Twitch, YouTube and Discord, are solely responsible for their content.</p>
 <p>How this website handles data: <a href="/privacy">Privacy Policy</a>.</p>`);

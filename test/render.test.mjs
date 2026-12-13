@@ -85,3 +85,18 @@ test('legal pages and 404 share the frame', () => {
   assert.match(renderLegal('privacy', config), /Art\. 6\(1\)\(f\) GDPR/);
   assert.equal(renderLegal('nope', config), null);
 });
+
+test('brand icons next to every platform link', () => {
+  const html = renderHome(base, { ...config, discord: { invite: 'raincloud' } });
+  for (const brand of ['twitch', 'youtube', 'tiktok', 'instagram', 'github', 'discord']) {
+    assert.match(html, new RegExp(`<svg class="i b ${brand}"[^>]*><use href="/assets/icons.svg#${brand}"/></svg>`), brand);
+  }
+  assert.match(html, /class="btn primary"[^>]*>\s*<svg class="i b twitch"/);
+});
+
+test('only the top 3 clips, the rest behind a link to the Twitch clips page', () => {
+  const clips = Array.from({ length: 6 }, (_, i) => ({ id: `Clip${i}`, url: `https://clips.twitch.tv/Clip${i}`, title: `c${i}`, by: 'x', views: 10 - i, seconds: 20, created: NOW, thumb: 'x' }));
+  const html = renderHome({ ...base, clips }, config);
+  assert.equal((html.match(/<li class="clip"|clips\.twitch\.tv\/Clip/g) || []).length, 3);
+  assert.match(html, /href="https:\/\/www\.twitch\.tv\/raindancer118\/clips\?filter=clips&amp;range=all"[^>]*>[\s\S]*?All clips on Twitch/);
+});
