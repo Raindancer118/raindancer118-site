@@ -135,7 +135,7 @@ function hero(d, cfg) {
       <img class="pose" src="/art/${pose}.webp" width="600" height="720" alt="">
     </div>
   </div>
-  <p class="intro">English variety streams on Twitch: Minecraft, Among Us and whatever else chat talks me into. Chat gets a say in most of it.</p>
+  <p class="intro">English variety streams on Twitch: Minecraft, Among Us and whatever else chat talks me into.</p>
 </section>`;
 }
 
