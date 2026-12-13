@@ -129,3 +129,10 @@ test('Among Us page: phone deep link, PC file, path to copy, console note', () =
 test('privacy covers the Among Us server', () => {
   assert.match(renderLegal('privacy', config), /Among Us server[\s\S]*IP address, in-game name/);
 });
+
+test('imprint covers the Among Us server and its trademark notice', () => {
+  const html = renderLegal('imprint', config);
+  assert.match(html, /Among Us server at amongus\.raindancer118\.de/);
+  assert.match(html, /“Among Us” is a trademark of Innersloth LLC/);
+  assert.match(html, /not affiliated with or endorsed by Innersloth/);
+});

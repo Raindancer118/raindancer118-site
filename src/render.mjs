@@ -262,15 +262,17 @@ export function renderLegal(kind, cfg) {
   const o = cfg.owner;
   const mail = `<a href="mailto:${esc(cfg.contact)}">${esc(cfg.contact)}</a>`;
   if (kind === 'imprint') return page(cfg, '/imprint', 'Imprint', `
-<p class="lead">Information pursuant to § 5 DDG (German Digital Services Act)</p>
+<p class="lead">Information pursuant to § 5 DDG (German Digital Services Act) for this website and my Among Us server at ${esc(cfg.amongUs.host)}</p>
 <h2>Provider</h2>
 <p>${esc(o.name)}<br>${esc(o.street)}<br>${esc(o.city)}<br>${esc(o.country)}</p>
 <h2>Contact</h2>
 <p>Email: ${mail}<br>Phone: ${esc(o.phone)}</p>
 <h2>Responsible for the content pursuant to § 18(2) MStV</h2>
 <p>${esc(o.name)}, address as above.</p>
-<h2>Minecraft</h2>
-<p>This website and the Hyades server are not official Minecraft products and are not approved by or associated with Mojang or Microsoft. “Minecraft” is a trademark of Mojang Synergies AB. Twitch, YouTube, TikTok, Instagram, Discord and GitHub are trademarks of their respective owners.</p>
+<h2>Minecraft and Among Us</h2>
+<p>This website and the Hyades server are not official Minecraft products and are not approved by or associated with Mojang or Microsoft. “Minecraft” is a trademark of Mojang Synergies AB.</p>
+<p>My Among Us server is a private community server running the open-source Impostor server software. It is not affiliated with or endorsed by Innersloth. “Among Us” is a trademark of Innersloth LLC.</p>
+<p>Twitch, YouTube, TikTok, Instagram, Discord and GitHub are trademarks of their respective owners.</p>
 <h2>Credits and licences</h2>
 <p>Typefaces Barlow (© The Barlow Project Authors), Plus Jakarta Sans (© The Plus Jakarta Sans Project Authors) and JetBrains Mono (© The JetBrains Mono Project Authors), all under the SIL Open Font License 1.1. The character renders were made for this channel with my own skin. Video and clip thumbnails belong to their creators. Platform logos from Simple Icons (CC0 1.0); the marks belong to their owners.</p>
 <h2>Liability for content and links</h2>
